@@ -1,0 +1,158 @@
+
+Prompt Engineering
+------------------
+
+Bad prompt
+----------
+Explain FastAPI
+
+Good prompt
+-----------
+Explain FastAPI in simple terms for a beginner
+include real world example
+keep it under 150 words
+
+Good prompt framework
+---------------------
+1. Define Role (act as a senior backend developer)
+2. Task (explain FastAPI)
+3. Context (for a beginner)
+4. Constraints (150 words or simple language)
+
+Zero shot prompting
+-------------------
+Task: Write a professional leave email for three days.
+-> Pros: Fast, cheap (as less token), Easy
+-> Cons: Format change, Tone change, Structure inconsistant
+Examples: Chatbot, General Q & A, Summary bot
+
+Few shot prompting
+------------------
+Task with example
+Task: Write a professional leave email for three days.
+Example:
+Input:
+Write a professional leave email
+Output:
+Subject: Leave Request
+Dear Manager,
+I would like to request leave for personal reasons.
+Thank you.
+Now write a professional leave email for 3 days.
+
+-> Pros: Tone maintain, Structure followed, Similar format, Better Quality
+-> Cons: Cost
+
+Examples: Data instruction, JSON generation, Classification, Email writing, Standardized Output
+
+--------------------------------------------------------------------------------------------------------------
+
+When sending multiple messages or inputs to an LLM API, we can define a role for each message.
+
+A role represents who is sending the message in a conversation. It helps the API understand the source of each message.
+
+Common roles include:
+- user – Represents the input or message provided by the user.
+- developer – Provides instructions that guide the model's behaviour.
+- assistant – Represents the AI assistant's response. In few-shot prompting, it can also represent an example output.
+
+In Gemini, the equivalent conversation roles are:
+OpenAI      | Gemini
+--------------------
+user	    | user
+assistant	| model
+developer	| systemInstruction (separate instruction field)
+
+
+Role as a Persona
+-----------------
+There is another meaning of the word role when working with LLMs.
+
+For example, when you write this in ChatGPT:
+You are a senior developer. Explain FastAPI in simple English.
+
+Here, you are asking the AI to behave like a senior developer.
+
+This is different from the API message role.
+- Message role: Identifies who is sending a message.
+- Persona role: Defines how the AI should behave or what perspective it should adopt.
+
+--------------------------------------------------------------------------------------------------------------
+
+Production-Grade Prompts
+- A production-grade prompt is a carefully designed set of instructions that defines how an AI should behave.
+- It is designed to produce consistent, predictable, reusable, and scalable outputs.
+
+Zero-Shot Prompt
+Write a product description.
+
+Production-Grade Prompt
+You are an expert e-commerce copywriter.
+Write a compelling product description.
+Requirements:
+- Maximum 150 words.
+- Highlight key benefits.
+- Use persuasive language.
+- Include a call to action.
+- Return plain text only.
+
+Production Prompt Framework
+A production prompt framework is a set of rules and guidelines used to design effective production-grade prompts.
+1. Identity – Define the AI's role (e.g., Technical Interviewer).
+2. Task – Specify what the AI needs to do (e.g., Review a resume).
+3. Context – Provide relevant background information (e.g., The candidate is applying for a FastAPI Developer position).
+4. Constraints – Define the rules and limitations (e.g., Maximum 150 words).
+5. Output Format – Specify how the response should be structured (e.g., Bullet points).
+
+--------------------------------------------------------------------------------------------------------------
+
+5. Prompt Debugging
+Prompt debugging means identifying why a model is producing an undesirable output.
+
+Common causes:
+• Ambiguous instructions
+• Missing context
+• Conflicting instructions
+• Poor examples
+• Unclear output format
+• Excessive instructions
+
+Debugging Approach
+Observe Output
+ ↓
+Identify Failure
+ ↓
+Inspect Prompt
+ ↓
+Change One Thing
+ ↓
+Evaluate Again
+
+
+6. Prompt Optimization
+Prompt optimization focuses on improving:
+• Accuracy
+• Consistency
+• Token efficiency
+• Latency
+• Cost
+• Output quality
+Important Principle: A longer prompt is not automatically a better prompt.
+
+- Remove Redundant Instructions
+- Reuse Prompt Template
+- Limit Output Length
+- Use Structured Output
+
+Without optimize:
+You are the world's best software engineer,
+architect,
+teacher,
+consultant,
+mentor,
+coach,
+and AI expert.
+Please explain FastAPI.
+
+Optimized:
+You are a senior backend instructor. Explain FastAPI.

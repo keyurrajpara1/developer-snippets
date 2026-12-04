@@ -1,0 +1,28 @@
+
+Real-world examples of AI applications
+AI Customer Support
+Answers customer questions using company policies, order information and customer records.
+
+AI Resume Screening
+Reads uploaded resumes, extracts candidate details and categorizes applicants.
+
+AI Invoice Processing
+Reads invoices, extracts amounts and dates, and saves the results in a database.
+
+AI Coding Assistant
+Understands a company's codebase and helps developers find bugs or explain existing code.
+
+My recommendation
+Since you're learning PHP, Laravel and Generative AI, don't focus only on learning how to call Gemini or OpenAI APIs.
+
+Focus on learning how to solve actual business problems using LLMs.
+
+For example, you already created:
+1. Structured output using Gemini.
+2. Enum-based text classification using Gemini.
+3. Streaming output using Gemini.
+These are useful building blocks. But the next step is combining them into a practical application.
+
+My suggestion: Build an AI-powered customer support application using Laravel + Gemini + MySQL. Let it retrieve actual customer order information and answer questions about orders.
+
+That will teach you much more about real-world AI application development than simply sending prompts to an LLM.
