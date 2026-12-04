@@ -1,0 +1,8 @@
+
+Function Calling Flow:
+1. The user sends a prompt to the model.
+2. The model selects a tool (backend function).
+3. The model requests the backend to execute the selected tool.
+4. The backend executes the function and returns the result to the model.
+5. Finally, the model provides the final answer to the user.
+

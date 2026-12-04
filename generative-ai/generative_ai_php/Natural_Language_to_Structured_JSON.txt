@@ -1,0 +1,121 @@
+
+1. E-commerce: Extract order details from a message
+
+Input:
+I want to order 2 iPhones, 1 Samsung tablet, and 3 phone covers. Please deliver them to Ahmedabad.
+
+Output:
+{
+  "items": [
+    {
+      "product": "iPhone",
+      "quantity": 2
+    },
+    {
+      "product": "Samsung tablet",
+      "quantity": 1
+    },
+    {
+      "product": "Phone cover",
+      "quantity": 3
+    }
+  ],
+  "delivery_city": "Ahmedabad"
+}
+
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
+2. Expense tracker: Convert natural language into an expense
+
+Input:
+Yesterday I spent 500 rupees on dinner and 200 rupees on petrol.
+
+Output:
+{
+  "expenses": [
+    {
+      "amount": 500,
+      "category": "Food",
+      "description": "Dinner",
+      "date": "2026-11-30"
+    },
+    {
+      "amount": 200,
+      "category": "Transport",
+      "description": "Petrol",
+      "date": "2026-11-30"
+    }
+  ]
+}
+
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
+3. Customer support: Understand the customer's problem
+
+Input:
+My order has not arrived yet. I placed the order five days ago. Please check it.
+
+Output:
+{
+  "intent": "order_tracking",
+  "issue": "order_not_delivered",
+  "urgency": "normal",
+  "requires_order_id": true
+}
+
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
+4. Resume parser: Extract information from a CV
+
+Input:
+User uploads a resume or pastes its text:
+I have worked as a Laravel developer at ABC Company since January 2020. I have experience with PHP, Laravel, MySQL and REST APIs. I completed my MCA in 2019.
+
+Output:
+{
+  "name": null,
+  "current_role": "Laravel Developer",
+  "company": "ABC Company",
+  "experience_start": "2020-01",
+  "skills": [
+    "PHP",
+    "Laravel",
+    "MySQL",
+    "REST APIs"
+  ],
+  "education": {
+    "degree": "MCA",
+    "year": 2019
+  }
+}
+
+1. User uploads resume.pdf
+2. FastAPI extracts text from PDF
+Using libraries such as PyMuPDF or pdfplumber.
+3. Send extracted text to OpenAI
+Ask OpenAI to extract candidate information using a predefined schema.
+4. Receive structured JSON
+Name, email, skills, experience, education, etc.
+
+
+
+5. Meeting assistant: Convert a conversation into tasks
+
+Input:
+We discussed the website project today. Rahul will complete the login page by Friday. Amit will work on the payment integration by Monday.
+
+Output:
+{
+  "tasks": [
+    {
+      "assigned_to": "Rahul",
+      "task": "Complete the login page",
+      "deadline": "Friday"
+    },
+    {
+      "assigned_to": "Amit",
+      "task": "Complete payment integration",
+      "deadline": "Monday"
+    }
+  ]
+}
