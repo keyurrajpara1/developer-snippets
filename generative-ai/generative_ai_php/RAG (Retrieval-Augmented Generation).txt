@@ -175,3 +175,40 @@ Search Strategy + Similarity Metric = Similarity Search
 
 - ANN is a general type of search method. HNSW and IVF are examples of ANN search methods.
 - Not every vector database supports every search strategy and similarity metric.
+
+Example: HNSW + Cosine Similarity
+---------------------------------
+Let's understand how a vector database uses HNSW and Cosine Similarity in a RAG application.
+Step 1: Store Documents
+Take the documents.
+Generate embeddings for each document.
+Store the embeddings in the vector database.
+Create an HNSW graph index to search for similar vectors quickly.
+
+Step 2: Search for Relevant Documents
+The user asks a question.
+Generate an embedding for the user's question.
+Use the HNSW graph to find nearby vectors.
+Use Cosine Similarity to compare the vectors and measure how similar they are.
+Return the top 3 most similar document chunks.
+
+Step 3: Generate the Final Answer
+Send the user's question and the top 3 document chunks to the LLM.
+The LLM uses this information to generate the final answer.
+
+Simple Flow:
+DOCUMENTS
+   → Generate Embeddings
+   → Create HNSW Graph Index
+   → Store in Vector Database
+
+USER QUESTION
+   → Generate Embedding
+   → Search Using HNSW Graph
+   → Compare Using Cosine Similarity
+   → Get Top 3 Relevant Document Chunks
+   → Send to LLM
+   → FINAL ANSWER
+
+Note: HNSW uses the selected similarity metric, such as Cosine Similarity, while searching through the graph.
+They work together during the search; they are not necessarily two completely separate steps.
