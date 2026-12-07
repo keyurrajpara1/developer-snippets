@@ -212,3 +212,22 @@ USER QUESTION
 
 Note: HNSW uses the selected similarity metric, such as Cosine Similarity, while searching through the graph.
 They work together during the search; they are not necessarily two completely separate steps.
+
+
+RAG Pipeline Using ChromaDB
+---------------------------
+Document Processing:
+- Load documents.
+- Generate embeddings for document chunks.
+- Store the chunks and their embeddings in ChromaDB.
+
+User Question:
+- User asks a question.
+- Generate an embedding for the user's question.
+- Search the question embedding in ChromaDB.
+- Retrieve similar document chunks.
+- Send the user's question and retrieved chunks to the LLM.
+- Get the final answer.
+
+Note: No need to manually calculate Cosine Similarity. ChromaDB handles similarity search internally.
+
