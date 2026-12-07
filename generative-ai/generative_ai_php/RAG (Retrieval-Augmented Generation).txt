@@ -25,6 +25,7 @@ Embeddings
 - Do embeddings generate answers?
   No. Embeddings represent the semantic meaning of text in numerical form (vectors).
 
+
 Chunking Strategies
 -------------------
 - Chunking means dividing a large document into smaller, meaningful parts.
@@ -132,3 +133,21 @@ The main responsibilities of a vector database are:
 - Perform similarity searches.
 - Find the nearest or most similar vectors.
 - Return relevant text chunks based on the search query.
+
+
+Similarity Search
+-----------------
+- Similarity Search means finding the vectors that are most similar to a given query vector.
+Search Strategies
+For document searching, we can use different search strategies:
+1. Linear Search: Compares the query vector with every stored vector to find the most similar ones.
+2. HNSW (Hierarchical Navigable Small World): Uses a graph-based approach to find similar vectors efficiently.
+3. IVF (Inverted File Index): Divides vectors into clusters and searches within relevant clusters instead of searching all vectors.
+4. ANN (Approximate Nearest Neighbors): Finds approximately the nearest vectors without checking every vector. It helps make similarity searches faster.
+
+Similarity Metrics
+How do we calculate similarity between two vectors?
+Similarity metrics help us measure how similar two vectors are. Some commonly used similarity metrics include:
+- Cosine Similarity: Measures the similarity between two vectors based on the angle between them.
+- Dot Product: Measures similarity by calculating the dot product of two vectors.
+These metrics help determine how closely two vectors are related.
