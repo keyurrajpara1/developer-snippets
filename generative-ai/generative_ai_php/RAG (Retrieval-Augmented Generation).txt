@@ -1,0 +1,67 @@
+
+RAG (Retrieval-Augmented Generation)
+------------------------------------
+- Hallucination means an AI model confidently provides an incorrect answer.
+- First, retrieve relevant information. Then send that information along with the prompt to the LLM. The LLM generates the answer.
+- RAG Workflow: User Question → Search Relevant Documents → Retrieve the Best Information → Add Information to the Prompt → Send to LLM → Generate Final Answer.
+- Example: AI Customer Support Chatbot
+  - A user asks: "Within how many days can I get a refund?"
+  - The chatbot has the company's refund policy PDF stored in its system.
+  - The bot searches the PDF and retrieves the relevant refund policy information.
+  - It adds the retrieved information to the prompt.
+  - It sends the prompt to the LLM.
+  - The LLM generates the final answer.
+- Modern AI chatbots use RAG along with LLMs to build intelligent chatbot applications.
+
+Embeddings
+----------
+- How does a computer know which document is relevant? Suppose we have 5 million documents.
+- An embedding is a numerical representation of any text that allows a computer to compare its meaning.
+- These numbers are not random. They represent the semantic meaning of the text.
+- For example, the embeddings of "Cat" and "Kitten" are usually very close because their meanings are related.
+- In normal search, exact word matching is used whereas in semantic search meaning is matched.
+- RAG Workflow:
+  PDF → Split into Chunks → Generate Embeddings → Store in Vector Database → User Question → Generate Question Embedding → Similarity Search → Retrieve Relevant Chunks → Send to LLM → Generate Answer.
+- Do embeddings generate answers?
+  No. Embeddings represent the semantic meaning of text in numerical form (vectors).
+
+Chunking Strategies
+-------------------
+- Chunking means dividing a large document into smaller, meaningful parts.
+  - Chunk 1: Pages 1–50
+  - Chunk 2: Pages 51–100
+  - Each chunk gets its own embedding.
+
+- Chunk size means how much text each chunk contains.
+  - For example, if the chunk size is 100 words, each chunk will contain approximately 100 words.
+  - The chunk size can vary depending on the document and the requirements.
+
+- If a sentence is split between two chunks, its meaning may also be divided, which can affect the quality of its embedding.
+
+- Chunk overlap means repeating some content from the previous chunk in the next chunk to preserve context.
+  For example:
+  - Chunk 1: Sentence 1, Sentence 2, Sentence 3
+  - Chunk 2: Sentence 3, Sentence 4, Sentence 5
+  - Chunk 3: Sentence 5, Sentence 6
+
+  Benefits of chunk overlap:
+  - Preserves context.
+  - Improves information retrieval.
+  - Improves answer quality.
+  - Reduces information loss.
+
+  Drawback:
+  - Storage requirements increase because some content is repeated across multiple chunks.
+
+Different Chunking Strategies
+1. Fixed-Size Chunking: Divides a document into chunks containing a fixed amount of text. For example, each chunk can contain 500 words.
+2. Paragraph-Based Chunking: Divides a document based on paragraphs. Each paragraph becomes a separate chunk.
+3. Sentence-Based Chunking: Combines multiple sentences to create a chunk. For example, Sentence 1, Sentence 2, and Sentence 3 can be combined into one chunk.
+4. Section-Based Chunking: Divides a document based on its sections or headings.
+   - Installation (Chunk 1)
+   - Authentication (Chunk 2)
+   - API Keys (Chunk 3)
+5. Semantic Chunking: This is a more advanced approach. It divides text based on its meaning rather than using a fixed chunk size. For example, when the topic changes, the system creates a new chunk. The chunk size is not fixed and depends on the meaning and context of the text.
+
+Vector Database
+---------------
