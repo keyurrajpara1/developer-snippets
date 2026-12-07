@@ -63,5 +63,72 @@ Different Chunking Strategies
    - API Keys (Chunk 3)
 5. Semantic Chunking: This is a more advanced approach. It divides text based on its meaning rather than using a fixed chunk size. For example, when the topic changes, the system creates a new chunk. The chunk size is not fixed and depends on the meaning and context of the text.
 
-Vector Database
----------------
+
+Vector Databases
+----------------
+- A large document is divided into smaller chunks, and embeddings are generated for each chunk.
+- Suppose we have 1 million chunks. Where should we store their embeddings? Should we use MySQL, PostgreSQL, or another database?
+- For efficient similarity searches, we can use a Vector Database.
+
+Example Suppose we have a PDF document containing 100 chunks. Each chunk has its own embedding. Therefore, we have 100 embeddings for 100 chunks.
+
+For example:
+Chunk 1
+Embedding:
+[0.25, -0.71, 0.92, ...]
+
+Chunk 2
+Embedding:
+[0.18, -0.72, 0.42, ...]
+
+In a vector database, we store these embeddings (vectors):
+[0.25, -0.71, 0.92, ...]
+[0.18, -0.72, 0.42, ...]
+
+We can then perform a similarity search to find the vector that is most similar to a given query.
+
+How Does a Vector Database Work?
+Suppose we have 100,000 embeddings stored in a vector database.
+
+When a user asks a question:
+1. We first generate an embedding for the user's question.
+2. The vector database compares the question's embedding with the stored chunk embeddings.
+3. It finds the most similar vectors.
+4. It returns the corresponding relevant chunks.
+
+A Vector Database is a specialized database designed to efficiently store embeddings and perform similarity searches.
+In a traditional database, we generally search for exact matches using values, conditions, or keywords.
+
+In a vector database, we store embeddings and perform similarity searches to find the nearest or most similar vectors.
+
+What Do We Store in a Vector Database?
+For each chunk, we typically store:
+- Chunk ID: A unique identifier for the chunk (e.g., 1).
+- Original Text: The actual text of the chunk (e.g., Authentication Guide).
+- Embedding: The vector representation of the chunk (e.g., `[0.18, -0.72, 0.42, ...]`).
+- Metadata: Additional information such as PDF name, page number, author, category, and upload date.
+
+Similarity Search Example
+Suppose a user asks:
+User Question: How do I generate an API key?
+The process works as follows:
+1. Generate an embedding for the user's question.
+2. Send the question embedding to the vector database.
+3. The vector database compares it with the stored embeddings.
+4. It identifies the nearest and most similar vectors.
+5. It returns the corresponding relevant text chunks.
+6. These chunks can then be provided to an LLM to generate an answer.
+
+Popular Vector Databases
+1. Pinecone: A cloud-based vector database that is easy to use and suitable for production applications.
+2. ChromaDB: Beginner-friendly and can run locally. It is a good choice for learning and experimentation.
+3. Qdrant: An open-source vector database that is popular for similarity search applications.
+4. Weaviate: A vector database offering enterprise-level features and suitable for production applications.
+5. PostgreSQL + pgvector: PostgreSQL with the pgvector extension, which adds vector storage and similarity search capabilities. It can be used in production applications.
+
+Main Responsibilities of a Vector Database
+The main responsibilities of a vector database are:
+- Store embeddings.
+- Perform similarity searches.
+- Find the nearest or most similar vectors.
+- Return relevant text chunks based on the search query.
