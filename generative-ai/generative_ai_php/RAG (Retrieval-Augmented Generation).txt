@@ -138,16 +138,40 @@ The main responsibilities of a vector database are:
 Similarity Search
 -----------------
 - Similarity Search means finding the vectors that are most similar to a given query vector.
-Search Strategies
-For document searching, we can use different search strategies:
-1. Linear Search: Compares the query vector with every stored vector to find the most similar ones.
-2. HNSW (Hierarchical Navigable Small World): Uses a graph-based approach to find similar vectors efficiently.
-3. IVF (Inverted File Index): Divides vectors into clusters and searches within relevant clusters instead of searching all vectors.
-4. ANN (Approximate Nearest Neighbors): Finds approximately the nearest vectors without checking every vector. It helps make similarity searches faster.
 
-Similarity Metrics
-How do we calculate similarity between two vectors?
-Similarity metrics help us measure how similar two vectors are. Some commonly used similarity metrics include:
-- Cosine Similarity: Measures the similarity between two vectors based on the angle between them.
-- Dot Product: Measures similarity by calculating the dot product of two vectors.
-These metrics help determine how closely two vectors are related.
+## How Does a Vector Database Perform Similarity Search?
+A vector database uses two important things to perform similarity search:
+1. Search Strategies: How does the database search for similar vectors?
+2. Similarity Metrics: How does the database compare two vectors?
+
+1. Search Strategies
+Search strategies define how the database searches for similar vectors.
+
+Common search strategies include:
+1. Linear Search: Compares the query vector with every stored vector to find the most similar ones.
+2. HNSW (Hierarchical Navigable Small World): Uses a graph to find similar vectors quickly without checking every stored vector.
+3. IVF (Inverted File Index): Divides vectors into groups and searches only in the most relevant groups.
+4. ANN (Approximate Nearest Neighbors): Finds nearly the closest vectors without checking every stored vector. It helps make searches faster.
+
+2. Similarity Metrics
+Similarity metrics help us measure how similar or how far apart two vectors are.
+Some commonly used similarity metrics include:
+1. Cosine Similarity: Measures the angle between two vectors. A smaller angle generally means the vectors are more similar.
+2. Euclidean Distance (L2 Distance): Measures the straight-line distance between two vectors. A smaller distance means the vectors are closer.
+3. Dot Product: Multiplies the matching values of two vectors and adds the results. A higher value can mean greater similarity.
+These metrics help us find how closely two vectors are related.
+
+3. How Do They Work Together?
+A vector database uses a search strategy and a similarity metric together to perform similarity search.
+For example:
+- Search Strategy: HNSW
+- Similarity Metric: Cosine Similarity
+Here, HNSW helps find similar vectors quickly, and Cosine Similarity helps compare the vectors.
+
+In simple words:
+- Search Strategy = How to search?
+- Similarity Metric = How to compare?
+Search Strategy + Similarity Metric = Similarity Search
+
+- ANN is a general type of search method. HNSW and IVF are examples of ANN search methods.
+- Not every vector database supports every search strategy and similarity metric.
