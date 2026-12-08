@@ -1,0 +1,26 @@
+
+Step 1: Install ChromaDB
+Run this command in Git Bash:
+py -3.13 -m pip install chromadb
+
+Step 2: Verify installation
+After installation completes, run:
+py -3.13 -m pip show chromadb
+
+Step 3: Start ChromaDB
+The official ChromaDB CLI command is:
+chroma run --path ./chroma_db --host 127.0.0.1 --port 8001
+
+/c/Users/ADMIN/AppData/Local/Programs/Python/Python313/Scripts/chroma.exe run --path ./chroma_db --host 127.0.0.1 --port 8001
+
+--------------------------------------------------------------------------------
+
+How to run project:
+-------------------
+Terminal 1 – ChromaDB
+chroma run --path ./chroma_db --host 127.0.0.1 --port 8001
+
+Terminal 2 – PHP
+Navigate to your project folder:
+cd gemini-chromadb-php
+php -S localhost:8000

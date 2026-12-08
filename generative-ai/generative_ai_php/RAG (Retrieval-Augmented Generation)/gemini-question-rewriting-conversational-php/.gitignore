@@ -1,0 +1,38 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+chroma_db/
+
+# Composer dependencies
+/vendor/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+/logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.bak
+
+# Cache files
+/cache/
+/tmp/
+
+# PHP runtime files
+*.cache
+.phpunit.cache/
