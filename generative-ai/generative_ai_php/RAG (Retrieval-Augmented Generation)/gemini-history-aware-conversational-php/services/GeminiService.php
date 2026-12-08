@@ -1,0 +1,71 @@
+<?php
+class GeminiService
+{
+    private const EMBEDDING_MODEL = 'gemini-embedding-001';
+    private const GENERATION_MODEL = 'gemini-3.5-flash-lite';
+    private static function request(string $url, array $payload): array
+    {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_POST => true,
+            CURLOPT_HTTPHEADER => [
+                'Content-Type: application/json',
+                'x-goog-api-key: ' . GEMINI_API_KEY
+            ],
+            CURLOPT_POSTFIELDS => json_encode($payload),
+            CURLOPT_TIMEOUT => 60
+        ]);
+        $response = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if ($response === false) {
+            $error = curl_error($ch);
+            curl_close($ch);
+            throw new Exception('Gemini API request failed: ' . $error);
+        }
+        curl_close($ch);
+        $data = json_decode($response, true);
+        if ($httpCode < 200 || $httpCode >= 300) {
+            $message = $data['error']['message'] ?? $response;
+            throw new Exception('Gemini API error: ' . $message);
+        }
+        if (!is_array($data)) {
+            throw new Exception('Invalid response received from Gemini API.');
+        }
+        return $data;
+    }
+    public static function createEmbedding(
+        string $text,
+        string $taskType = 'RETRIEVAL_QUERY'
+    ): array {
+        $url = 'https://generativelanguage.googleapis.com/v1beta/models/'
+            . self::EMBEDDING_MODEL . ':embedContent';
+        $payload = [
+            'model' => 'models/' . self::EMBEDDING_MODEL,
+            'content' => [
+                'parts' => [
+                    ['text' => $text]
+                ]
+            ],
+            'taskType' => $taskType
+        ];
+        $response = self::request($url, $payload);
+        return $response['embedding']['values'] ?? [];
+    }
+    public static function generateAnswer(string $prompt): string
+    {
+        $url = 'https://generativelanguage.googleapis.com/v1beta/models/'
+            . self::GENERATION_MODEL . ':generateContent';
+        $payload = [
+            'contents' => [
+                [
+                    'parts' => [
+                        ['text' => $prompt]
+                    ]
+                ]
+            ]
+        ];
+        $response = self::request($url, $payload);
+        return $response['candidates'][0]['content']['parts'][0]['text'] ?? '';
+    }
+}
