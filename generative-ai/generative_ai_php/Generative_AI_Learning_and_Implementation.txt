@@ -1,0 +1,96 @@
+
+Generative AI Learning and Implementation:
+------------------------------------------
+
+- I learned basic Python and FastAPI without going too deep into them.
+- I am implementing AI concepts using Core PHP because I already know PHP, which makes it easier for me to understand the underlying AI concepts.
+
+- Once I have a good understanding of these concepts, I will learn FastAPI and implement them using Python.
+- Eventually, learning Python will be necessary to dive deeper into AI/ML and explore more advanced concepts.
+
+
+Generative AI capabilities into Core PHP applications using the Gemini REST API (Free Tier) and cURL
+----------------------------------------------------------------------------------------------------
+
+-> Created examples that demonstrate how to integrate Generative AI capabilities into Core PHP applications using the Gemini REST API (Free Tier) and cURL.
+
+AI maturity levels
+
+Level 1 - Traditional AI (Question and Answer)
+Workflow: User -> LLM -> Response
+
+Level 2 - AI Agent (Question -> Tools -> Answer)
+Workflow: User -> Agents -> Tools -> Result -> Final Response
+Examples: Whether agent, Email agent, Calendar agent, Customer support agent, FAQ agent
+
+Level 3 - Agentic AI (Completes whole complex task)
+Workflow: Understand user's goal -> Reasoning -> Planning -> Tool Selection -> Action Perform -> Observation -> Again If necessary perform action -> Get final result and give response
+Examples: Plan a 5 days tokyo trip under 1 lakh rupees
+(Workflow: Search flight -> Price compare -> Hotel search -> Calculate budget -> Prepare complete travel plan -> Complete final travel plan response)
+
+
+[1] Prompt Engineering
+
+Created examples:
+
+1. Zero-shot and few-shot prompting
+2. Role-based prompting
+3. Production-grade prompting
+
+
+[2] Converting Text Input Requests into Structured JSON Data
+
+- Structured Output – converting natural language input into structured JSON data.
+- Nested structured output
+- Enum-Based Structured Output – restricting AI-generated responses to predefined values using enums.
+
+Real world examples:
+
+1. E-commerce: Extract order details from a message
+2. Expense tracker: Convert natural language into an expense
+3. Customer support: Understand the customer's problem
+4. Resume parser: Extract information from a CV
+5. Meeting assistant: Convert a conversation into tasks
+
+
+[3] Streaming Output
+
+- Generating AI responses in real time and displaying text chunks as they arrive using Gemini streaming API, PHP cURL, JavaScript Fetch API, and Server-Sent Events (SSE).
+
+
+[4] AI Agents
+– Allowing Gemini to decide when to execute PHP functions and use their results.
+- Built an AI agent that can understand user queries, decide when to execute PHP functions, and generate responses using tool(function) results.
+
+
+[5] Agentic AI (Work in progress)
+- Project: AI Travel Planner (Work in progress)
+
+
+[6] RAG (Retrieval-Augmented Generation)
+- RAG, Embeddings, Chunking, Vector Database(ChromaDB)
+
+Created examples:
+Generate an embedding for one piece of text
+-> Created a PHP application to generate text embeddings using Gemini's free-tier embedding model.
+
+Generate embeddings from array of strings, then compare a user's question against those embeddings to find the most relevant document.
+-> Created similarity search(similar vector search) example using linear + cosine technique
+
+Created Project: Developed a RAG-based PDF chatbot that retrieves relevant information from uploaded PDF documents and uses an LLM to answer user queries.
+Workflow of the project:
+1. Upload PDF: The user uploads a PDF file, which is stored in the project's `uploads` folder.
+2. Extract Text: Extract all the text from the uploaded PDF.
+3. Chunking: Split the extracted text into smaller, overlapping chunks (500 characters per chunk). Overlapping chunking helps preserve context and prevents important sentences or information from being lost between chunks.
+4. Generate Embeddings: Generate vector embeddings for each text chunk.
+5. Store in ChromaDB (Indexing): Store each text chunk along with its embedding (vector), unique ID, and metadata in ChromaDB. This process is called Indexing.
+6. Generate Question Embedding: When a user asks a question, generate an embedding (vector) for that question.
+7. Semantic Search and Retrieval: ChromaDB compares the question embedding with the stored PDF chunk embeddings and performs a semantic similarity search to find the most relevant chunks.
+8. Create Context: Retrieve the most relevant chunks and combine them to create a context for answering the user's question.
+9. Send Prompt to LLM: Send both the retrieved context and the user's original question to the LLM as a prompt.
+10. Generate Answer: The LLM uses the provided context to generate an answer relevant to the user's question.
+11. Prevent Hallucinations: Instruct the LLM to answer only using the provided context. If the answer is not available in the retrieved context, it should respond with "I don't know" instead of making up information.
+
+Created other useful examples:
+1. History Aware Conversational RAG
+2. Question Rewriting Conversational RAG

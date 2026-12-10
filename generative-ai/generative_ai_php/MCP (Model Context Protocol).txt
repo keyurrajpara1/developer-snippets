@@ -1,0 +1,37 @@
+
+MCP (Model Context Protocol)
+
+- When a user asks an AI assistant to interact with external services like 
+Gmail, Google Calendar, GitHub, Notion, PostgreSQL, Google Drive, or Shopify, 
+we need to integrate their respective APIs or database connections into our AI application.
+
+- We can use Function Calling (Tool Calling) to allow AI agents to access authorized data and perform tasks on behalf of users.
+
+- However, as the number of integrations increases, our application becomes complex and difficult to maintain.
+- Every service has its own API, authentication, and implementation requirements.
+
+- Another major problem is AI model dependency.
+- Different providers like OpenAI and Anthropic have different SDKs and tool-calling implementations.
+- If we switch from one model provider to another, we may need to change parts of our existing code.
+
+- To solve these problems, MCP (Model Context Protocol) was introduced.
+- MCP is a standard communication protocol that allows AI applications to communicate with external tools and services.
+
+- Just as HTTP is a standard protocol for communication over the internet.
+- MCP provides a standard way for AI applications and external services to communicate.
+
+- In simple words, MCP provides a common communication language between AI applications and external tools, making integrations more reusable, maintainable, and scalable.
+- MCP provides a standardized communication language that allows AI applications to interact with external tools and services.
+
+- One standard protocol, hundreds of integrations.
+
+- ai directly api set deal nahi kregi bich me mcp layer rahegi. mcp layer apis ko 1 common format me expose krti hai. taki ai ko har service ka alag implementation na sikhna pde.
+
+- mcp khud kya krta hai?
+mcp provides 3 important things: resources, tools and prompts
+- resources means ai ko data provide krna jaise ki documents, database, files, logs ya phir knowledge base
+- tools means ai kuch action perform kr sake jaise email send krna, calendar event banana, GitHub issue create krna, database update krna ya koi script execute krna
+- prompts means reusable instructions jaise ki ai ko same context ya same instruction bar bar dene ki jarurat na pde.
+
+for example there is a prompt:
+Kal meri 3 pm meeting schedule kar do aur manager ko email bhi bhej do.
