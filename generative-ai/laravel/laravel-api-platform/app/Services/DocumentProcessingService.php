@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Document;
 use App\Services\Processors\ContractProcessor;
 use App\Services\Processors\InvoiceProcessor;
+use App\Services\Processors\FormProcessor;
 use RuntimeException;
 use Smalot\PdfParser\Parser;
 
@@ -15,6 +16,7 @@ class DocumentProcessingService
     public function __construct(
         protected InvoiceProcessor $invoiceProcessor,
         protected ContractProcessor $contractProcessor,
+        protected FormProcessor $formProcessor,
         protected GeminiService $geminiService
     ) {}
 
@@ -67,6 +69,7 @@ class DocumentProcessingService
         $extractedData = match ($detectedType) {
             'invoice' => $this->invoiceProcessor->process($text),
             'contract' => $this->contractProcessor->process($text),
+            'form' => $this->formProcessor->process($text),
             default => throw new RuntimeException(
                 'This document type is not supported for extraction yet.'
             ),

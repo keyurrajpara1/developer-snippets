@@ -70,7 +70,7 @@ class UploadDocumentRequest extends FormRequest
 
             $isSupported =
                 $processingType === 'extraction' &&
-                in_array($documentType, ['invoice', 'contract'], true);
+                in_array($documentType, ['invoice', 'contract', 'form'], true);
 
             if (!$isSupported) {
                 $validator->errors()->add(

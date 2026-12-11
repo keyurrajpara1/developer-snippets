@@ -31,7 +31,7 @@ class ProcessDocumentJob implements ShouldQueue
         $document = Document::findOrFail($this->documentId);
 
         if (
-            !in_array($document->document_type, ['invoice', 'contract'], true) ||
+            !in_array($document->document_type, ['invoice', 'contract', 'form'], true) ||
             $document->processing_type !== 'extraction'
         ) {
             $document->update([
@@ -92,7 +92,7 @@ class ProcessDocumentJob implements ShouldQueue
             // Permanent failure: do not retry.
             $document->update([
                 'status' => 'failed',
-                'error_message' => $e instanceof RuntimeException ? $e->getMessage() : 'We could not process your document. Please check the file and try again.',
+                'error_message' => 'We could not process your document. Please check the file and try again.',
             ]);
 
             Log::error('Document processing failed.', [

@@ -241,6 +241,109 @@ class GeminiService
             JSON_THROW_ON_ERROR
         );
     }
+    public function extractFormData(string $extractedText): array
+    {
+        $apiKey = config('services.gemini.api_key');
+        $model = config('services.gemini.model');
+
+        $url = "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent";
+
+        $prompt = "
+            Extract all available information from the following form.
+
+            Rules:
+            - Extract field names and their corresponding values.
+            - Include filled and unfilled fields.
+            - Return null for fields that have no value.
+            - Do not invent or assume missing information.
+            - Preserve the original field names where possible.
+            - Return the extracted fields as a JSON object.
+            
+            Form text:
+            {$extractedText}
+        ";
+
+        try {
+            $response = Http::timeout(60)
+                ->post($url . '?key=' . urlencode($apiKey), [
+                    'contents' => [
+                        [
+                            'parts' => [
+                                ['text' => $prompt],
+                            ],
+                        ],
+                    ],
+                    'generationConfig' => [
+                        'responseMimeType' => 'application/json',
+                        'responseSchema' => [
+                            'type' => 'OBJECT',
+                            'properties' => [
+                                'form_title' => [
+                                    'type' => 'STRING',
+                                    'nullable' => true,
+                                ],
+                                'fields' => [
+                                    'type' => 'ARRAY',
+                                    'items' => [
+                                        'type' => 'OBJECT',
+                                        'properties' => [
+                                            'field_name' => [
+                                                'type' => 'STRING',
+                                            ],
+                                            'field_value' => [
+                                                'type' => 'STRING',
+                                                'nullable' => true,
+                                            ],
+                                        ],
+                                        'required' => [
+                                            'field_name',
+                                            'field_value',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            'required' => [
+                                'form_title',
+                                'fields',
+                            ],
+                        ],
+                    ],
+                ]);
+        } catch (ConnectionException $e) {
+            throw new RetryableGeminiException(
+                'Gemini connection failed.',
+                0,
+                $e
+            );
+        }
+
+        if (
+            $response->status() === 429 ||
+            $response->serverError()
+        ) {
+            throw new RetryableGeminiException(
+                "Gemini temporarily unavailable. HTTP status: {$response->status()}."
+            );
+        }
+
+        $response->throw();
+
+        $generatedText = data_get(
+            $response->json(),
+            'candidates.0.content.parts.0.text'
+        );
+
+        if (!$generatedText) {
+            throw new RuntimeException('Gemini returned an empty response.');
+        }
+
+        return json_decode(
+            $generatedText,
+            true,
+            512,
+            JSON_THROW_ON_ERROR
+        );
+    }
     public function detectDocumentType(string $extractedText): array
     {
         $apiKey = config('services.gemini.api_key');
