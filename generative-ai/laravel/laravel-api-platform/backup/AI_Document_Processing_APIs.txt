@@ -1,0 +1,65 @@
+
+AI_Document_Processing_APIs
+
+BASE URL:
+http://127.0.0.1:8000/api/v1
+
+1. Register Developer
+Request Type: POST  
+Endpoint: /register  
+Usage: Create an account and receive an access token.
+
+Authentication Header:
+http
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+2. Upload Document
+Request Type: POST  
+Endpoint: /documents  
+Usage: Upload a PDF and start background processing.  
+Fields: file, document_type, processing_type
+
+3. List Documents
+Request Type: GET  
+Endpoint: /documents  
+Usage: View your uploaded documents.
+
+4. Get Document Details
+Request Type: GET  
+Endpoint: /documents/{uuid}  
+Usage: View details of a specific document.
+
+5. Check Processing Status
+Request Type: GET  
+Endpoint: /documents/{uuid}/status  
+Usage: Check the processing status and any failure message.
+
+6. Get Extracted Result
+Request Type: GET  
+Endpoint: /documents/{uuid}/result  
+Usage: Get the extracted data after successful processing.
+
+6. Delete Document
+Request Type: DELETE  
+Endpoint: /documents/{uuid}  
+Usage: Delete a document.
+
+PROCESSING STATUSES
+- pending: Waiting to be processed.
+- processing: Currently being processed.
+- completed: Processing finished successfully.
+- failed: Processing failed.
+
+BASIC WORKFLOW
+1. Register and get an access token.
+2. Upload a PDF and save its document ID (UUID).
+3. Check its status using the status endpoint.
+4. If the status is completed, get the extracted data using the result endpoint.
+
+NOTES
+- Only PDF files are allowed.
+- Maximum file size is 10 MB.
+- Each developer can access only their own documents.
+- Currently supported combinations:
+  - Invoice + Extraction
+  - Contract + Extraction

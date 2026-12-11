@@ -1,0 +1,292 @@
+{
+  "info": {
+    "_postman_id": "6aa3c8fd-2d67-48a0-a540-f8222dada16f",
+    "name": "AI Document Processing API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "4564893"
+  },
+  "item": [
+    {
+      "name": "01. Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Liam",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "liambb@yopmail.com",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "123456789",
+                  "type": "text"
+                },
+                {
+                  "key": "password_confirmation",
+                  "value": "123456789",
+                  "type": "text"
+                },
+                {
+                  "key": "company_name",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "website_url",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02. Document Management",
+      "item": [
+        {
+          "name": "Upload Document",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{bearer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/ADMIN/Downloads/sample_service_agreement_for_testing.pdf"
+                  ]
+                },
+                {
+                  "key": "document_type",
+                  "value": "contract",
+                  "type": "text"
+                },
+                {
+                  "key": "processing_type",
+                  "value": "extraction",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/documents",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "documents"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check processing status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{bearer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/documents/e35c26b2-b00f-403e-8ed7-9e06951152a4/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "documents",
+                "e35c26b2-b00f-403e-8ed7-9e06951152a4",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve extracted text",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{bearer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/documents/e35c26b2-b00f-403e-8ed7-9e06951152a4/result",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "documents",
+                "e35c26b2-b00f-403e-8ed7-9e06951152a4",
+                "result"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List documents",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{bearer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/documents?page=1&per_page=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "documents"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Individual document details",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{bearer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/documents/bf78a340-b27c-4737-af89-85a65e8bb7f21",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "documents",
+                "bf78a340-b27c-4737-af89-85a65e8bb7f21"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete document",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{bearer_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/documents/8094b340-eb96-4831-8a65-8eadd87171d3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "documents",
+                "8094b340-eb96-4831-8a65-8eadd87171d3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    },
+    {
+      "key": "bearer_token",
+      "value": ""
+    }
+  ]
+}

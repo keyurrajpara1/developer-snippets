@@ -25,7 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (ValidationException $e, $request) {
             if ($request->expectsJson() || $request->is('api/*')) {
                 return response()->json([
-                    'status' => false,
+                    'status' => 'error',
                     'status_code' => 422,
                     'message' => '', //!config('app.debug') ? $e->getMessage() : __('messages.something_went_wrong'),
                     'errors' => $e->errors(),

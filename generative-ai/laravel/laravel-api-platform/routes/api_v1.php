@@ -8,8 +8,11 @@ Route::prefix('v1')->group(function () {
     });
     Route::middleware('auth:api')->group(function () { // Protected routes
         Route::post('documents', [DocumentController::class, 'store']); // Document upload
+        Route::get('documents', [DocumentController::class, 'index']);
+        Route::get('documents/{uuid}', [DocumentController::class, 'show']);
         Route::get('documents/{uuid}/status', [DocumentController::class, 'status']); // Document processing status
         Route::get('documents/{uuid}/result', [DocumentController::class, 'result']); // Retrieve extracted document result
+        Route::delete('documents/{uuid}', [DocumentController::class, 'destroy']);
     });
 });
 /* curl -X GET https://yourdomain.com/api/users \

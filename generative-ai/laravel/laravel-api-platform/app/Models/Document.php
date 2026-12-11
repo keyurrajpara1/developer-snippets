@@ -13,6 +13,8 @@ class Document extends Model implements HasMedia
 
     protected $fillable = [
         'user_id',
+        'document_type',
+        'processing_type',
         'status',
         'extracted_text',
         'extracted_data',
